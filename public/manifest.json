@@ -1,0 +1,17 @@
+{
+  "name": "해밀이음",
+  "short_name": "해밀이음",
+  "description": "아이들의 일상과 마음을 연결해주는 따뜻한 인터랙션 학습 플랫폼",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3FAFF",
+  "theme_color": "#3B82F6",
+  "icons": [
+    {
+      "src": "/mission/game/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

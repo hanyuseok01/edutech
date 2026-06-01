@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #0b2a5b;
+  background: #f3faff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255, 247, 232, 0.95), transparent 34rem),
+    linear-gradient(180deg, #f3faff 0%, #eaf4ff 100%);
+  color: #0b2a5b;
+  font-family:
+    Arial,
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    sans-serif;
+}
+
+main {
+  padding-bottom: 9rem;
+}
+
+@media (min-width: 768px) {
+  main {
+    padding-bottom: 3rem;
+  }
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.focus-ring {
+  @apply focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-pointBlue;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.42), 0 18px 45px rgba(11, 42, 91, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(59, 130, 246, 0.12), 0 18px 45px rgba(11, 42, 91, 0.18);
+  }
+}
+
+@keyframes gentle-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.mission-glow {
+  animation: glow 1.8s ease-in-out infinite;
+}
+
+.gentle-bounce {
+  animation: gentle-bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes game-idle {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.01);
+  }
+}
+
+@keyframes game-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes game-walk {
+  0% {
+    transform: translateX(-8px) translateY(0);
+  }
+  50% {
+    transform: translateX(10px) translateY(-5px);
+  }
+  100% {
+    transform: translateX(20px) translateY(0);
+  }
+}
+
+@keyframes game-happy {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.04);
+  }
+}
+
+@keyframes object-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.36), 0 16px 36px rgba(11, 42, 91, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 0 16px rgba(59, 130, 246, 0.13), 0 22px 46px rgba(11, 42, 91, 0.2);
+  }
+}
+
+@keyframes bus-arrive {
+  0% {
+    transform: translateX(50vw) scale(0.94);
+    opacity: 0.2;
+  }
+  70% {
+    transform: translateX(-2vw) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes door-open {
+  0% {
+    transform: scaleX(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scaleX(0.28);
+    opacity: 0.42;
+  }
+}
+
+@keyframes stamp-pop {
+  0% {
+    transform: scale(0.3) rotate(-10deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bus-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+.game-idle {
+  animation: game-idle 2.2s ease-in-out infinite;
+}
+
+.game-float {
+  animation: game-float 2.4s ease-in-out infinite;
+}
+
+.game-walk {
+  animation: game-walk 1.5s ease-in-out infinite alternate;
+}
+
+.game-happy {
+  animation: game-happy 1.4s ease-in-out infinite;
+}
+
+.object-glow {
+  animation: object-glow 1.6s ease-in-out infinite;
+}
+
+.bus-arrive {
+  animation: bus-arrive 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.door-open {
+  animation: door-open 900ms ease-out forwards;
+  transform-origin: center;
+}
+
+.stamp-pop {
+  animation: stamp-pop 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bus-shake {
+  animation: bus-shake 1.8s ease-in-out infinite;
+}
+
+.success-sparkles {
+  background-image:
+    radial-gradient(circle, rgba(59, 130, 246, 0.55) 0 3px, transparent 4px),
+    radial-gradient(circle, rgba(255, 199, 44, 0.7) 0 4px, transparent 5px),
+    radial-gradient(circle, rgba(99, 214, 169, 0.58) 0 3px, transparent 4px);
+  background-position:
+    12% 22%,
+    82% 18%,
+    64% 78%;
+  background-size:
+    9rem 9rem,
+    11rem 11rem,
+    8rem 8rem;
+}
