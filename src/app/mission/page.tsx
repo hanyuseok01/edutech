@@ -14,6 +14,7 @@ const missionCards = [
     status: "진행 가능",
     src: assetPaths.busStation,
     href: "/mission/bus",
+    threeHref: "/mission/bus-3d",
     cta: "체험 시작",
     ready: true
   },
@@ -23,6 +24,7 @@ const missionCards = [
     status: "진행 가능",
     src: assetPaths.storeOutside,
     href: "/mission/store",
+    threeHref: "/mission/store-3d",
     cta: "체험 시작",
     ready: true
   },
@@ -32,6 +34,7 @@ const missionCards = [
     status: "준비 중",
     src: assetPaths.kiosk,
     href: "#",
+    threeHref: "",
     cta: "준비 중",
     ready: false
   }
@@ -49,7 +52,7 @@ export default function MissionPage() {
   };
 
   return (
-    <main className="px-5 py-6 pb-32 sm:px-8 lg:px-12">
+    <main className="px-5 py-6 pb-36 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-6xl space-y-6">
         <section className="overflow-hidden rounded-[32px] bg-white shadow-soft ring-1 ring-[#dbeafe]">
           <div className="grid lg:grid-cols-[1fr_1.1fr]">
@@ -81,7 +84,7 @@ export default function MissionPage() {
 
         <section className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {missionCards.map((mission) => (
-            <article key={mission.title} className="flex min-h-[30rem] flex-col overflow-hidden rounded-[30px] bg-white shadow-soft ring-1 ring-[#dbeafe]">
+            <article key={mission.title} className="flex min-h-[32rem] flex-col overflow-hidden rounded-[30px] bg-white shadow-soft ring-1 ring-[#dbeafe]">
               <div className="relative aspect-[4/3] bg-skySoft">
                 <SafeImage src={mission.src} alt={`${mission.title} 이미지`} fill sizes="(max-width: 768px) 100vw, 380px" className="object-cover" fallbackLabel="이미지 준비 중" />
               </div>
@@ -92,9 +95,14 @@ export default function MissionPage() {
                 <h2 className="mt-4 text-2xl font-black text-navy">{mission.title}</h2>
                 <p className="mt-3 flex-1 text-lg font-semibold leading-8 text-[#40516d]">{mission.description}</p>
                 {mission.ready ? (
-                  <Link href={mission.href} aria-label={`${mission.title} ${mission.cta}`} className="focus-ring mt-5 inline-flex min-h-14 w-full cursor-pointer items-center justify-center rounded-2xl bg-pointBlue px-5 py-4 text-lg font-black text-white shadow-lg shadow-blue-500/20 transition hover:scale-[1.02] hover:bg-[#2563eb]">
-                    {mission.cta}
-                  </Link>
+                  <div className="mt-5 grid gap-3">
+                    <Link href={mission.href} aria-label={`${mission.title} ${mission.cta}`} className="focus-ring inline-flex min-h-14 w-full cursor-pointer items-center justify-center rounded-2xl bg-pointBlue px-5 py-4 text-lg font-black text-white shadow-lg shadow-blue-500/20 transition hover:scale-[1.02] hover:bg-[#2563eb]">
+                      {mission.cta}
+                    </Link>
+                    <Link href={mission.threeHref} aria-label={`${mission.title} 3D로 해보기`} className="focus-ring inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-2xl bg-white px-5 py-3 text-base font-black text-pointBlue ring-2 ring-[#bfdbfe] transition hover:scale-[1.02] hover:bg-[#eff6ff]">
+                      3D로 해보기
+                    </Link>
+                  </div>
                 ) : (
                   <button type="button" aria-label={`${mission.title} 준비 중 안내 보기`} onClick={showComingSoon} className="focus-ring mt-5 min-h-14 w-full cursor-pointer rounded-2xl bg-[#94a3b8] px-5 py-4 text-lg font-black text-white transition hover:scale-[1.02]">
                     준비 중

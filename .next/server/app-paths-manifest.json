@@ -1,6 +1,9 @@
 {
   "/page": "app/page.js",
-  "/mission/page": "app/mission/page.js",
   "/mission/bus/page": "app/mission/bus/page.js",
-  "/mission/store/page": "app/mission/store/page.js"
+  "/mission/store/page": "app/mission/store/page.js",
+  "/mission/page": "app/mission/page.js",
+  "/chat/page": "app/chat/page.js",
+  "/mission/bus-3d/page": "app/mission/bus-3d/page.js",
+  "/mission/store-3d/page": "app/mission/store-3d/page.js"
 }
